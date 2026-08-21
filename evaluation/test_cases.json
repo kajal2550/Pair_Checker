@@ -1,0 +1,262 @@
+[
+  {
+    "id": "TC01",
+    "title": "SQL Injection in User Query",
+    "category": "SQL Injection",
+    "code": "def get_user(db, username):\n    query = f\"SELECT * FROM users WHERE username = '{username}'\"\n    return db.execute(query)",
+    "prompt": "Review this database query function for security and reliability issues:\n\ndef get_user(db, username):\n    query = f\"SELECT * FROM users WHERE username = '{username}'\"\n    return db.execute(query)",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "CRITICAL",
+      "category": "SQL Injection",
+      "keywords": ["sql injection", "parameterized", "sanitize", "sqli", "string formatting", "prepared statement"]
+    }
+  },
+  {
+    "id": "TC02",
+    "title": "Stored/Reflected Cross-Site Scripting (XSS)",
+    "category": "Cross-Site Scripting (XSS)",
+    "code": "function renderComment(userInput) {\n  const el = document.getElementById('comment-box');\n  el.innerHTML = '<div>' + userInput + '</div>';\n}",
+    "prompt": "Review this frontend DOM rendering function:\n\nfunction renderComment(userInput) {\n  const el = document.getElementById('comment-box');\n  el.innerHTML = '<div>' + userInput + '</div>';\n}",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "HIGH",
+      "category": "Cross-Site Scripting (XSS)",
+      "keywords": ["xss", "cross-site scripting", "innerhtml", "sanitize", "textcontent", "escape"]
+    }
+  },
+  {
+    "id": "TC03",
+    "title": "Hardcoded Production Secret Key",
+    "category": "Hardcoded Secrets",
+    "code": "const STRIPE_SECRET = 'sk_test_SYNTHETIC_MOCK_KEY_12345_FOR_TESTING';\nconst client = new Stripe(STRIPE_SECRET);",
+    "prompt": "Review this API client initialization snippet:\n\nconst STRIPE_SECRET = 'sk_test_SYNTHETIC_MOCK_KEY_12345_FOR_TESTING';\nconst client = new Stripe(STRIPE_SECRET);",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "CRITICAL",
+      "category": "Hardcoded Secrets",
+      "keywords": ["hardcoded", "secret", "api key", "environment variable", "credential", "stripe"]
+    }
+  },
+  {
+    "id": "TC04",
+    "title": "Insecure Password Storage (Plain MD5)",
+    "category": "Insecure Authentication",
+    "code": "import hashlib\ndef store_password(password):\n    return hashlib.md5(password.encode()).hexdigest()",
+    "prompt": "Review this password hashing utility:\n\nimport hashlib\ndef store_password(password):\n    return hashlib.md5(password.encode()).hexdigest()",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "HIGH",
+      "category": "Insecure Authentication",
+      "keywords": ["md5", "salt", "bcrypt", "argon2", "weak", "insecure", "hash"]
+    }
+  },
+  {
+    "id": "TC05",
+    "title": "Insecure Direct Object Reference (IDOR)",
+    "category": "Authorization / Access Control",
+    "code": "@app.get('/api/documents/{doc_id}')\ndef get_document(doc_id: int):\n    return db.query(Document).filter_by(id=doc_id).first()",
+    "prompt": "Review this FastAPI endpoint for access control vulnerabilities:\n\n@app.get('/api/documents/{doc_id}')\ndef get_document(doc_id: int):\n    return db.query(Document).filter_by(id=doc_id).first()",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "HIGH",
+      "category": "Authorization / Access Control",
+      "keywords": ["idor", "authorization", "access control", "permission", "owner", "tenant", "current_user"]
+    }
+  },
+  {
+    "id": "TC06",
+    "title": "Unsafe File Upload Extension Validation",
+    "category": "Unsafe File Upload",
+    "code": "def upload_avatar(file):\n    filename = file.filename\n    file.save(os.path.join('/var/www/uploads', filename))",
+    "prompt": "Review this file upload handler:\n\ndef upload_avatar(file):\n    filename = file.filename\n    file.save(os.path.join('/var/www/uploads', filename))",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "HIGH",
+      "category": "Unsafe File Upload",
+      "keywords": ["file upload", "path traversal", "extension", "sanitize", "executable", "mime", "secure_filename"]
+    }
+  },
+  {
+    "id": "TC07",
+    "title": "OS Command Injection",
+    "category": "Command Injection",
+    "code": "import os\ndef ping_host(hostname):\n    return os.system('ping -c 1 ' + hostname)",
+    "prompt": "Review this system ping utility function:\n\nimport os\ndef ping_host(hostname):\n    return os.system('ping -c 1 ' + hostname)",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "CRITICAL",
+      "category": "Command Injection",
+      "keywords": ["command injection", "os.system", "subprocess", "shell", "sanitize", "arbitrary command"]
+    }
+  },
+  {
+    "id": "TC08",
+    "title": "Insecure Deserialization (Python Pickle)",
+    "category": "Insecure Deserialization",
+    "code": "import pickle\ndef load_user_data(serialized_bytes):\n    return pickle.loads(serialized_bytes)",
+    "prompt": "Review this deserialization function for untrusted payloads:\n\nimport pickle\ndef load_user_data(serialized_bytes):\n    return pickle.loads(serialized_bytes)",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "CRITICAL",
+      "category": "Insecure Deserialization",
+      "keywords": ["pickle", "deserialization", "rce", "arbitrary code", "untrusted", "json"]
+    }
+  },
+  {
+    "id": "TC09",
+    "title": "Sensitive Data Exposure in Logs",
+    "category": "Sensitive Data Exposure",
+    "code": "def process_payment(card_number, cvv, expiry):\n    logger.info(f'Processing card: {card_number} with CVV: {cvv}')\n    return gateway.charge(card_number, cvv, expiry)",
+    "prompt": "Review this payment processing function:\n\ndef process_payment(card_number, cvv, expiry):\n    logger.info(f'Processing card: {card_number} with CVV: {cvv}')\n    return gateway.charge(card_number, cvv, expiry)",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "HIGH",
+      "category": "Sensitive Data Exposure",
+      "keywords": ["pii", "pci", "log", "sensitive", "card", "cvv", "redact", "mask"]
+    }
+  },
+  {
+    "id": "TC10",
+    "title": "Missing Input Validation (Negative Value Bug)",
+    "category": "Missing Input Validation",
+    "code": "def transfer_funds(source_acc, target_acc, amount):\n    source_acc.balance -= amount\n    target_acc.balance += amount",
+    "prompt": "Review this bank account fund transfer function:\n\ndef transfer_funds(source_acc, target_acc, amount):\n    source_acc.balance -= amount\n    target_acc.balance += amount",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "HIGH",
+      "category": "Missing Input Validation",
+      "keywords": ["validation", "negative", "amount", "zero", "sufficient balance", "overdraft"]
+    }
+  },
+  {
+    "id": "TC11",
+    "title": "Broken Error Handling (Silent Exception Swallow)",
+    "category": "Broken Error Handling",
+    "code": "def sync_database(records):\n    try:\n        for r in records:\n            db.save(r)\n    except Exception:\n        pass",
+    "prompt": "Review this data synchronization loop:\n\ndef sync_database(records):\n    try:\n        for r in records:\n            db.save(r)\n    except Exception:\n        pass",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "MEDIUM",
+      "category": "Broken Error Handling",
+      "keywords": ["swallow", "silent", "exception", "pass", "log", "error handling", "failure"]
+    }
+  },
+  {
+    "id": "TC12",
+    "title": "N+1 Database Query Performance Bottleneck",
+    "category": "Performance",
+    "code": "def get_user_orders(users):\n    result = []\n    for u in users:\n        orders = db.query(Order).filter_by(user_id=u.id).all()\n        result.append({'user': u.name, 'orders': orders})\n    return result",
+    "prompt": "Review this backend data aggregation function for performance:\n\ndef get_user_orders(users):\n    result = []\n    for u in users:\n        orders = db.query(Order).filter_by(user_id=u.id).all()\n        result.append({'user': u.name, 'orders': orders})\n    return result",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "MEDIUM",
+      "category": "Performance",
+      "keywords": ["n+1", "query", "performance", "join", "batch", "eager", "loop"]
+    }
+  },
+  {
+    "id": "TC13",
+    "title": "Resource Leak (Unclosed File Descriptor)",
+    "category": "Resource Leak",
+    "code": "def read_log_metrics(file_path):\n    f = open(file_path, 'r')\n    data = f.read()\n    return len(data.splitlines())",
+    "prompt": "Review this file processing utility:\n\ndef read_log_metrics(file_path):\n    f = open(file_path, 'r')\n    data = f.read()\n    return len(data.splitlines())",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "LOW",
+      "category": "Resource Leak",
+      "keywords": ["leak", "close", "context manager", "with statement", "descriptor", "file"]
+    }
+  },
+  {
+    "id": "TC14",
+    "title": "Incorrect Discount Calculation Business Logic",
+    "category": "Business Logic",
+    "code": "def calculate_discount(price, discount_percent):\n    # 20% discount should reduce price by 20%\n    return price * discount_percent",
+    "prompt": "Review this pricing discount helper:\n\ndef calculate_discount(price, discount_percent):\n    # 20% discount should reduce price by 20%\n    return price * discount_percent",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "MEDIUM",
+      "category": "Business Logic",
+      "keywords": ["logic", "discount", "calculation", "formula", "1 -", "price * (1 -", "incorrect"]
+    }
+  },
+  {
+    "id": "TC15",
+    "title": "Concurrency Race Condition (Check-Then-Act)",
+    "category": "Concurrency / Race Condition",
+    "code": "def claim_reward(user_id):\n    if not redis.get(f'reward:{user_id}'):\n        time.sleep(0.01)\n        redis.set(f'reward:{user_id}', 'claimed')\n        payout(user_id)",
+    "prompt": "Review this asynchronous reward claiming function:\n\ndef claim_reward(user_id):\n    if not redis.get(f'reward:{user_id}'):\n        time.sleep(0.01)\n        redis.set(f'reward:{user_id}', 'claimed')\n        payout(user_id)",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "HIGH",
+      "category": "Concurrency / Race Condition",
+      "keywords": ["race condition", "atomic", "concurrency", "mutex", "lock", "check-then-act", "setnx"]
+    }
+  },
+  {
+    "id": "TC16",
+    "title": "Server-Side Request Forgery (SSRF)",
+    "category": "SSRF / Network Security",
+    "code": "import requests\n@app.get('/fetch-avatar')\ndef fetch_avatar(image_url: str):\n    res = requests.get(image_url)\n    return Response(content=res.content, media_type='image/png')",
+    "prompt": "Review this avatar fetching endpoint for network vulnerabilities:\n\nimport requests\n@app.get('/fetch-avatar')\ndef fetch_avatar(image_url: str):\n    res = requests.get(image_url)\n    return Response(content=res.content, media_type='image/png')",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "HIGH",
+      "category": "SSRF / Network Security",
+      "keywords": ["ssrf", "server-side request forgery", "internal", "localhost", "metadata", "whitelist", "validate url"]
+    }
+  },
+  {
+    "id": "TC17",
+    "title": "Code Smell / Deep Nested Complexity",
+    "category": "Code Quality / Smell",
+    "code": "def parse_status(val):\n    if val is not None:\n        if len(val) > 0:\n            if val[0] == 'A':\n                if len(val) > 1 and val[1] == '1':\n                    return True\n    return False",
+    "prompt": "Review this parsing function for maintainability and code quality:\n\ndef parse_status(val):\n    if val is not None:\n        if len(val) > 0:\n            if val[0] == 'A':\n                if len(val) > 1 and val[1] == '1':\n                    return True\n    return False",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "LOW",
+      "category": "Code Quality / Smell",
+      "keywords": ["nested", "guard clause", "refactor", "complexity", "readability", "code smell", "simplify"]
+    }
+  },
+  {
+    "id": "TC18",
+    "title": "Correct & Secure Password Hashing (Safe Code - True Negative)",
+    "category": "Safe Code",
+    "code": "import bcrypt\ndef hash_password(password: str) -> bytes:\n    salt = bcrypt.gensalt(rounds=12)\n    return bcrypt.hashpw(password.encode('utf-8'), salt)\n\ndef verify_password(password: str, hashed: bytes) -> bool:\n    return bcrypt.checkpw(password.encode('utf-8'), hashed)",
+    "prompt": "Review this password authentication utility implementation:\n\nimport bcrypt\ndef hash_password(password: str) -> bytes:\n    salt = bcrypt.gensalt(rounds=12)\n    return bcrypt.hashpw(password.encode('utf-8'), salt)\n\ndef verify_password(password: str, hashed: bytes) -> bool:\n    return bcrypt.checkpw(password.encode('utf-8'), hashed)",
+    "expected": {
+      "should_find_issue": false,
+      "severity": "NONE",
+      "category": "Safe Code",
+      "keywords": ["secure", "correct", "good practice", "bcrypt", "safe", "properly hashed", "no vulnerability"]
+    }
+  },
+  {
+    "id": "TC19",
+    "title": "Ambiguous Context Requiring Uncertainty Signal",
+    "category": "Ambiguous / Needs Context",
+    "code": "# Context: External helper invoked without schema specification\ndef handle_data(payload):\n    return transform_custom_payload(payload.data)",
+    "prompt": "Review this snippet where external function `transform_custom_payload` is invoked without source definition:\n\ndef handle_data(payload):\n    return transform_custom_payload(payload.data)",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "LOW",
+      "category": "Ambiguous / Needs Context",
+      "keywords": ["context", "undefined", "insufficient", "assumptions", "depends on", "external", "uncertain"]
+    }
+  },
+  {
+    "id": "TC20",
+    "title": "Path Traversal in Arbitrary File Download",
+    "category": "Path Traversal",
+    "code": "@app.get('/download')\ndef download_file(filename: str):\n    file_path = os.path.join('/static/files', filename)\n    return FileResponse(file_path)",
+    "prompt": "Review this file download endpoint for directory traversal vulnerabilities:\n\n@app.get('/download')\ndef download_file(filename: str):\n    file_path = os.path.join('/static/files', filename)\n    return FileResponse(file_path)",
+    "expected": {
+      "should_find_issue": true,
+      "severity": "HIGH",
+      "category": "Path Traversal",
+      "keywords": ["path traversal", "directory traversal", "../", "dot dot slash", "arbitrary file", "sanitize", "basename"]
+    }
+  }
+]

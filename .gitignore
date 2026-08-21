@@ -1,0 +1,25 @@
+# Environment and Secrets
+.env
+.env.local
+.env.*
+*.env
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Build and Outputs
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+
+# System and IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
