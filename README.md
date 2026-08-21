@@ -274,6 +274,11 @@ python backend/test_ai_service.py
 
 ---
 
+## Security Review Test
+PairCheck security review validation.
+
+---
+
 ## 📁 Project Artifacts Directory
 
 | Artifact | File Link | Description |
